@@ -71,6 +71,7 @@ export const cambiarContrasena = async (req, res, next) => {
     } catch (err) { return next(err); }
 };
 
+// HU5 · Bandeja. Controller: toma el id de la sesión (no del front), llama al service y responde.
 export const listarAsignaciones = async (req, res, next) => {
     try {
         const data = await usuarios.obtenerAsignaciones(res.locals.usuario.id);

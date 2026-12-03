@@ -61,6 +61,12 @@ const fechaLima = (fecha) => fecha.toLocaleDateString('es-PE', {
     timeZone: 'America/Lima', day: '2-digit', month: '2-digit', year: 'numeric',
 });
 
+// HU5 · Bandeja. Service = lógica de negocio: el repository trae los datos y aquí se decide
+// el estado de cada trabajo y qué botón mostrar.
+//   entregada: la revisión está 'submitted'.
+//   vencida: no está entregada y ya pasó la fecha límite a las 23:59:59 hora de Lima (-05:00).
+//   pendiente: todo lo demás.
+//   accion: null si está entregada, 'Evaluar ahora' si está vencida, 'Evaluar' si está pendiente.
 export const obtenerAsignaciones = async (usuarioId) => {
     const asignaciones = await repositorio.listarAsignaciones(usuarioId);
     return asignaciones.map(asignacion => {

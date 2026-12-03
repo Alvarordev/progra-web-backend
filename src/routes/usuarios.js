@@ -13,6 +13,9 @@ router.delete('/usuarios/sesiones', usuarios.cerrarSesion);
 router.get('/usuarios/perfil', participante, usuarios.consultarPerfil);
 router.patch('/usuarios/perfil', participante, usuarios.actualizarPerfil);
 router.put('/usuarios/contrasena', autenticar, usuarios.cambiarContrasena);
+// HU5 · Pantalla 1 (Bandeja). Recorre las cinco capas:
+// ruta → UsuarioController.listarAsignaciones → services/usuarios.obtenerAsignaciones
+// → usuariosRepository.listarAsignaciones → model AsignacionRevision.
 router.get('/usuarios/asignaciones', autenticar, permitirRoles('reviewer', 'both'), usuarios.listarAsignaciones);
 router.get('/usuarios/trabajos/:codigo/acceso', autenticar, permitirRoles('author', 'both'), usuarios.consultarAccesoTrabajo);
 router.post('/usuarios/recuperaciones', recuperaciones.solicitarRecuperacion);

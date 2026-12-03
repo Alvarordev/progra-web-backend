@@ -12,6 +12,8 @@ const router = Router()
 const comite = permitirRoles('committee')
 const autor = permitirRoles('author', 'both')
 
+// Ruta compartida con la Historia 4: con ?vista=recibidos va a su función;
+// sin eso entra a trabajos_revisiones (Pantalla 3 de la HU5, consolidado del comité).
 router.get('/trabajos', autenticar, comite, (req, res, next) => {
   if (req.query.vista === 'recibidos') return obtenerTrabajosRecibidos(req, res, next)
   return trabajos_revisiones(req, res)

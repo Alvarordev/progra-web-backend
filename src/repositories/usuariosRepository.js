@@ -21,6 +21,12 @@ export const listarEjesActuales = async () => {
     return edicion ? EjeTematico.findAll({ where: { editionId: edicion.id } }) : [];
 };
 
+// HU5 · Bandeja. Repository = solo consulta la base. Sequelize lo convierte en:
+// SELECT ... FROM asignaciones_revision LEFT JOIN revisiones ... LEFT JOIN trabajos ...
+// WHERE reviewer_id = :usuarioId ORDER BY due_date ASC, id ASC
+//   where   → filtro: solo las asignaciones del revisor de la sesión
+//   include → JOIN con la revisión (estado y fechas) y el trabajo (con eje y tipo)
+//   order   → primero lo que vence antes
 export const listarAsignaciones = (usuarioId) => AsignacionRevision.findAll({
     where: { reviewerId: usuarioId },
     include: [
